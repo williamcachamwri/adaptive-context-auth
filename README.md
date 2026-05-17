@@ -342,7 +342,7 @@ erDiagram
       string publicKeyFingerprint
       bool trusted
       bool revoked
-      datetime lastUsedAt
+      string lastUsedAt
     }
 
     LoginChallenge {
@@ -350,7 +350,7 @@ erDiagram
       string userId
       string selectedDeviceId
       string challenge
-      datetime expiresAt
+      string expiresAt
       bool used
       string status
       int riskScore
@@ -361,7 +361,7 @@ erDiagram
       string userId
       string deviceId
       string keyFingerprint
-      datetime expiresAt
+      string expiresAt
       bool revoked
       string createdIp
       string userAgentHash
@@ -372,14 +372,14 @@ erDiagram
       string userId
       string codeHash
       bool used
-      datetime usedAt
+      string usedAt
     }
 
     UsedNonce {
       string id PK
-      string nonce UNIQUE
+      string nonce UK
       string purpose
-      datetime expiresAt
+      string expiresAt
     }
 ```
 
@@ -1044,7 +1044,7 @@ erDiagram
       string publicKeyFingerprint
       boolean trusted
       boolean revoked
-      datetime lastUsedAt
+      string lastUsedAt
     }
 
     LoginChallenge {
@@ -1052,7 +1052,7 @@ erDiagram
       string userId
       string selectedDeviceId
       string challenge
-      datetime expiresAt
+      string expiresAt
       boolean used
       string status
       int riskScore
@@ -1063,7 +1063,7 @@ erDiagram
       string userId
       string deviceId
       string keyFingerprint
-      datetime expiresAt
+      string expiresAt
       boolean revoked
       string userAgentHash
     }
@@ -1073,14 +1073,14 @@ erDiagram
       string userId
       string codeHash
       boolean used
-      datetime usedAt
+      string usedAt
     }
 
     UsedNonce {
       string id PK
-      string nonce UNIQUE
+      string nonce UK
       string purpose
-      datetime expiresAt
+      string expiresAt
     }
 ```
 
