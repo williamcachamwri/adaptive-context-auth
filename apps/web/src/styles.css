@@ -1,0 +1,105 @@
+:root {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: #102a43;
+  background: linear-gradient(160deg, #f5f9ff, #ffffff);
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+  background: #102a43;
+}
+
+.nav a {
+  color: #f0f4f8;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #d9e2ec;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 800px) {
+  .grid.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+input,
+select,
+button,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #bcccdc;
+  box-sizing: border-box;
+}
+
+button {
+  background: #0b7285;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #486581;
+}
+
+button.danger {
+  background: #b42318;
+}
+
+small,
+.muted {
+  color: #486581;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.row > * {
+  flex: 1;
+}
+
+pre.codes {
+  background: #f0f4f8;
+  padding: 0.8rem;
+  border-radius: 8px;
+  overflow: auto;
+}

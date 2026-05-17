@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(cuid())
+  email           String         @unique
+  displayName     String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  lastRecoveryAt  DateTime?
+  devices         Device[]
+  sessions        Session[]
+  recoveryCodes   RecoveryCode[]
+  loginChallenges LoginChallenge[]
+  knownContexts   KnownContext[]
+  authEvents      AuthEvent[]
+}
+
+model Device {
+  id                   String    @id
+  userId               String
+  name                 String
+  publicKey            String
+  publicKeyAlg         String
+  publicKeyFingerprint String
+  trusted              Boolean   @default(false)
+  revoked              Boolean   @default(false)
+  createdAt            DateTime  @default(now())
+  lastUsedAt           DateTime?
+  lastIp               String?
+  lastUserAgent        String?
+  userAgentHash        String?
+  user                 User      @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model LoginChallenge {
+  id         String   @id @default(cuid())
+  userId     String?
+  selectedDeviceId String?
+  challenge  String
+  expiresAt  DateTime
+  used       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  ip         String?
+  userAgent  String?
+  riskScore  Int?
+  status     String   @default("PENDING")
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model Session {
+  id               String   @id @default(cuid())
+  userId           String
+  deviceId         String
+  tokenHash        String?
+  createdAt        DateTime @default(now())
+  expiresAt        DateTime
+  revoked          Boolean  @default(false)
+  createdIp        String?
+  userAgentHash    String?
+  keyFingerprint   String
+  user             User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([deviceId])
+}
+
+model RecoveryCode {
+  id        String   @id @default(cuid())
+  userId    String
+  codeHash  String
+  used      Boolean  @default(false)
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model AuthEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  deviceId  String?
+  eventType String
+  result    String
+  riskScore Int?
+  ip        String?
+  userAgent String?
+  metadata  String?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([eventType])
+}
+
+model UsedNonce {
+  id        String   @id @default(cuid())
+  nonce     String   @unique
+  purpose   String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model KnownContext {
+  id            String   @id @default(cuid())
+  userId        String
+  ipHash        String?
+  userAgentHash String?
+  firstSeenAt   DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+  count         Int      @default(1)
+  user          User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([ipHash])
+  @@index([userAgentHash])
+}

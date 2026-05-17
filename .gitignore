@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.local
+*.log
+coverage
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+apps/web/dist
+apps/api/dist
+packages/shared/dist

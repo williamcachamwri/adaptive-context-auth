@@ -1,0 +1,25 @@
+{
+  "name": "adaptive-context-auth",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test -w @aca/api",
+    "dev": "npm run dev -w @aca/api & npm run dev -w @aca/web",
+    "build": "npm run build --workspaces --if-present",
+    "db:migrate": "npm run db:migrate -w @aca/api",
+    "seed": "npm run seed -w @aca/api"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "supertest": "^7.2.2"
+  }
+}

@@ -1,0 +1,3 @@
+export const LOGIN_ASSERTION_TYPE = "LOGIN_ASSERTION";
+export const SESSION_PROOF_TYPE = "SESSION_PROOF";
+export const PROTOCOL_VERSION = 1;
