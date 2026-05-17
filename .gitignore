@@ -8,3 +8,6 @@ apps/api/prisma/dev.db-journal
 apps/web/dist
 apps/api/dist
 packages/shared/dist
+
+apps/api/prisma/test.db
+apps/api/prisma/test.db-journal
